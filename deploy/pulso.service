@@ -1,11 +1,11 @@
-# The live app on the operator's PC. Runs from the ~/pulso-live checkout that
+# The live app on the operator's PC. Runs from the ~/Projects/Hackathons/pulso-2026/worktrees/live checkout that
 # deploy/update.sh keeps on origin/main.
 [Unit]
 Description=Pulso app (Hackatón Señales)
 After=network-online.target
 
 [Service]
-WorkingDirectory=%h/pulso-live
+WorkingDirectory=%h/Projects/Hackathons/pulso-2026/worktrees/live
 # Loopback only: nothing on the LAN talks to the app directly.
 Environment=HOST=127.0.0.1
 Environment=PORT=3010

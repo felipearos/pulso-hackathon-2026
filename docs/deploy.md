@@ -13,7 +13,7 @@ programador de noches y responde el webhook de Meta) y el pc lo hace gratis.
 | Healthcheck | `https://desktop.taild8ed7e.ts.net/health` → `{"status":"ok"}` |
 | Webhook de Meta | `https://desktop.taild8ed7e.ts.net/webhook/whatsapp` |
 | Proceso | servicio systemd de usuario `pulso.service`, en `127.0.0.1:3010` |
-| Código en vivo | `~/pulso-live`, un checkout que sigue a `origin/main` |
+| Código en vivo | `~/Projects/Hackathons/pulso-2026/worktrees/live`, un checkout que sigue a `origin/main` |
 | Estado de Patricia | `~/.local/share/pulso/pulso.db` (SQLite, fuera del checkout) |
 | Secretos | Doppler `pulso-hackathon-2026`, config `prd` |
 | Claude | el CLI `claude` logueado en el pc (`claude -p`), sin API key; si se desloguea, `claude` y `/login` en el pc |
@@ -58,7 +58,7 @@ están fijos en `deploy/pulso.service`, no en Doppler.
 Ya está hecho; queda por si hay que rehacerlo (por ejemplo, otro pc).
 
 ```bash
-cd ~/pulso-hackathon-2026 && git pull
+cd ~/Projects/Hackathons/pulso-2026/pulso-hackathon-2026 && git pull
 deploy/install.sh                                          # checkout en vivo, units, arranque
 tailscale funnel --bg --https=443 http://127.0.0.1:3010    # publicar
 curl -s https://desktop.taild8ed7e.ts.net/health
@@ -88,7 +88,7 @@ app revisa Gmail cada minuto, solo los remitentes de la lista. `bun run reset`
 no borra la conexión. Para probar que lee, en el pc:
 
 ```bash
-cd ~/pulso-live && GMAIL_SMOKE=1 DATABASE_PATH=~/.local/share/pulso/pulso.db doppler run --config prd -- bun test src/mail/gmail.smoke.test.ts
+cd ~/Projects/Hackathons/pulso-2026/worktrees/live && GMAIL_SMOKE=1 DATABASE_PATH=~/.local/share/pulso/pulso.db doppler run --config prd -- bun test src/mail/gmail.smoke.test.ts
 ```
 
 Si Gmail falla (token vencido o revocado, red), queda una línea en el log y
@@ -188,7 +188,7 @@ todo lo que pasó después. En el PC hay que apuntarlo a la base viva, porque
 sin `DATABASE_PATH` reinicia `data/pulso.db`, que no es la de la app:
 
 ```bash
-cd ~/pulso-live && DATABASE_PATH=~/.local/share/pulso/pulso.db bun run reset
+cd ~/Projects/Hackathons/pulso-2026/worktrees/live && DATABASE_PATH=~/.local/share/pulso/pulso.db bun run reset
 ```
 
 El botón «Reiniciar» de la sala de control hace lo mismo sobre la base viva.

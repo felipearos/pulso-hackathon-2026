@@ -5,7 +5,7 @@
 set -euo pipefail
 
 repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
-live="$HOME/pulso-live"
+live="$HOME/Projects/Hackathons/pulso-2026/worktrees/live"
 units="$HOME/.config/systemd/user"
 
 git -C "$repo" fetch --quiet origin main

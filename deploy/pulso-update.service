@@ -3,6 +3,6 @@ Description=Deploy origin/main to the live Pulso checkout
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/pulso-live
+WorkingDirectory=%h/Projects/Hackathons/pulso-2026/worktrees/live
 Environment=PATH=%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/pulso-live/deploy/update.sh
+ExecStart=%h/Projects/Hackathons/pulso-2026/worktrees/live/deploy/update.sh

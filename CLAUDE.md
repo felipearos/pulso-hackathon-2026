@@ -68,7 +68,7 @@ runs the night scheduler and answers the Meta webhook even when every laptop
 at the venue is closed. Agents never deploy by hand (see `AGENTS.md`).
 The operations runbook (Spanish, for the team) is `docs/deploy.md`.
 
-- `pulso.service` runs `bun src/main.ts` from `~/pulso-live`, a checkout kept
+- `pulso.service` runs `bun src/main.ts` from `~/Projects/Hackathons/pulso-2026/worktrees/live`, a checkout kept
   on `origin/main`, on `127.0.0.1:3010`, with secrets from Doppler `prd`.
 - `pulso-update.timer` runs `deploy/update.sh` every minute: when `main`
   moved, it checks it out, installs and restarts the app. Merging deploys.
